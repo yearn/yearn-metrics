@@ -142,6 +142,15 @@ def http_response(status, body=None):
     return response
 
 
+def test_gql_sends_bearer_token_when_password_set(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(envio, "get_envio_graphql_url", lambda: "https://example.invalid/graphql")
+    monkeypatch.setenv("YEARN_ENVIO_PASSWORD", "s3cret")
+    monkeypatch.setattr(envio.requests, "post", lambda *a, **kw: seen.update(kw) or http_response(200, {"data": {}}))
+    envio._gql("query { __typename }")
+    assert seen["headers"] == {"Authorization": "Bearer s3cret"}
+
+
 @pytest.mark.parametrize("status", [400, 401, 403, 404])
 def test_permanent_http_failures_do_not_retry(monkeypatch, status):
     calls, sleeps = [], []

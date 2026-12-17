@@ -16,7 +16,7 @@ from typing import Any, Callable, Iterable
 import requests
 from web3 import Web3
 
-from .config import CHAINS, V2_REGISTRIES_BY_CHAIN, V3_ROLE_MANAGERS, get_envio_graphql_url
+from .config import CHAINS, V2_REGISTRIES_BY_CHAIN, V3_ROLE_MANAGERS, get_envio_graphql_url, get_envio_password
 from .coverage import find_observation
 from .discovery import VaultRecord
 from .kong import vault_metadata_from_kong
@@ -140,10 +140,13 @@ def _gql(
     if variables:
         payload["variables"] = variables
 
+    password = get_envio_password()
+    headers = {"Authorization": f"Bearer {password}"} if password else {}
+
     last_error: Exception | None = None
     for attempt in range(max_attempts):
         try:
-            response = requests.post(get_envio_graphql_url(), json=payload, timeout=timeout)
+            response = requests.post(get_envio_graphql_url(), json=payload, headers=headers, timeout=timeout)
             if response.status_code == 429 or response.status_code >= 500:
                 last_error = RuntimeError(f"envio HTTP {response.status_code}")
             else:
