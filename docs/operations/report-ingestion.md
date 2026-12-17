@@ -13,6 +13,7 @@ Set the first and last block explicitly. Both blocks are included.
 Set the RPC endpoint for the selected chain.
 The command uses RPC to check block details, even when reports come from Envio.
 For Envio requests, also set `YEARN_ENVIO_GRAPHQL_URL`.
+The hosted endpoint also needs `YEARN_ENVIO_PASSWORD`, sent as a bearer token.
 
 Use `--source rpc` to select RPC explicitly.
 Use `--source envio` only on a chain with configured Envio coverage.
@@ -200,6 +201,7 @@ Use Kong to fill missing vault and asset details.
 ## Set the data source
 
 Set `YEARN_ENVIO_GRAPHQL_URL` to the Envio endpoint.
+Set `YEARN_ENVIO_PASSWORD` when the endpoint requires a bearer token (the hosted one does).
 Discovery and report imports use Envio by default.
 
 To use the older RPC path, set `YEARN_DATA_EVENT_SOURCE=rpc`.

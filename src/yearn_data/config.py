@@ -125,6 +125,11 @@ def get_envio_graphql_url() -> str:
     return value
 
 
+def get_envio_password() -> str | None:
+    """Bearer token the hosted Envio indexer requires; optional for local endpoints."""
+    return os.environ.get("YEARN_ENVIO_PASSWORD") or None
+
+
 def get_kong_graphql_url() -> str:
     """Yearn Kong GraphQL endpoint for vault and underlying-token metadata."""
     return os.environ.get("YEARN_KONG_GRAPHQL_URL", KONG_GRAPHQL_DEFAULT_URL)
