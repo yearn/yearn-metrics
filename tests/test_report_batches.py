@@ -147,7 +147,7 @@ def test_envio_gateway_retry_exhaustion_splits_with_bounded_timeout_depth(monkey
     responses=[];windows=[]
     monkeypatch.setenv('YEARN_ENVIO_GRAPHQL_URL','https://envio.invalid/graphql')
     monkeypatch.setattr(envio.time,'sleep',lambda _:None)
-    def post(url,*,json,timeout):
+    def post(url,*,json,timeout,headers=None):
         lo,hi=json['variables']['lo'],json['variables']['hi']
         responses.append((lo,hi))
         return SimpleNamespace(status_code=504 if hi-lo>=2 else 200,
