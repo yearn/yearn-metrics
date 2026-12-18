@@ -95,7 +95,7 @@ def cache_headers(url, status):
     # constrains TVL compatibility but does not freeze a new analytics selection.
     pin = 'publicationId' if request.path in ANALYTICS_PATHS else 'datasetId'
     pinned = valid_pin(query.get(pin, []))
-    headers['Vercel-CDN-Cache-Control'] = 'public, s-maxage=3600' if pinned else 'public, s-maxage=30'
+    headers['Vercel-CDN-Cache-Control'] = 'public, s-maxage=3600' if pinned else 'public, s-maxage=300'
     return headers
 
 
