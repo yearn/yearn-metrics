@@ -198,7 +198,7 @@ def test_comparison_dataset_pin_does_not_freeze_analytics_republication(publishe
                      api.registry.manifest('tvl',selected['tvlDatasetId']),new_id)
     status,after=api.response(dataset_url)
     assert status==200 and after!=before and after['republished'] is True
-    assert cache_headers(dataset_url,status)['Vercel-CDN-Cache-Control']=='public, s-maxage=30'
+    assert cache_headers(dataset_url,status)['Vercel-CDN-Cache-Control']=='public, s-maxage=300'
     old_url=dataset_url+'&publicationId='+selected['analyticsPublicationId']
     assert api.response(old_url)[0]==410
     assert cache_headers(old_url,410)=={'Cache-Control':'no-store'}
