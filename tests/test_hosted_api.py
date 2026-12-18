@@ -162,13 +162,13 @@ def test_hosted_graph_uses_selected_tvl_release_and_rejects_retired_pin(publishe
 
 
 @pytest.mark.parametrize('url,status,expected', [
-    ('/api/fees',200,'public, s-maxage=30'),
+    ('/api/fees',200,'public, s-maxage=300'),
     ('/api/fees?datasetId='+'a'*64,200,'public, s-maxage=3600'),
     ('/api/fees/vaults/history?datasetId='+'a'*64,200,'public, s-maxage=3600'),
-    ('/api/profitability?datasetId='+'a'*64,200,'public, s-maxage=30'),
+    ('/api/profitability?datasetId='+'a'*64,200,'public, s-maxage=300'),
     ('/api/profitability?publicationId='+'a'*64,200,'public, s-maxage=3600'),
-    ('/api/comparison',200,'public, s-maxage=30'),
-    ('/api/comparison?datasetId='+'a'*64,200,'public, s-maxage=30'),
+    ('/api/comparison',200,'public, s-maxage=300'),
+    ('/api/comparison?datasetId='+'a'*64,200,'public, s-maxage=300'),
     ('/api/comparison?publicationId='+'a'*64,200,'public, s-maxage=3600'),
     ('/api/comparison?datasetId='+'a'*64+'&publicationId='+'b'*64,200,'public, s-maxage=3600'),
     ('/api/fees?datasetId='+'a'*64,400,None),
@@ -198,7 +198,7 @@ def test_comparison_dataset_pin_does_not_freeze_analytics_republication(publishe
                      api.registry.manifest('tvl',selected['tvlDatasetId']),new_id)
     status,after=api.response(dataset_url)
     assert status==200 and after!=before and after['republished'] is True
-    assert cache_headers(dataset_url,status)['Vercel-CDN-Cache-Control']=='public, s-maxage=30'
+    assert cache_headers(dataset_url,status)['Vercel-CDN-Cache-Control']=='public, s-maxage=300'
     old_url=dataset_url+'&publicationId='+selected['analyticsPublicationId']
     assert api.response(old_url)[0]==410
     assert cache_headers(old_url,410)=={'Cache-Control':'no-store'}
